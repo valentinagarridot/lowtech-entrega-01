@@ -1,1 +1,362 @@
+# Morfologías Reactivas
+
+**Plataforma modular de creación cinética sensible al entorno.**
+
+**Estudiante:** Valentina Garrido
+
+---
+
+# 01. Marco del problema
+
+## Fenómeno
+
+**Fenómenos ambientales imperceptibles**
+
+Diversas condiciones ambientales se encuentran en constante transformación, pero muchas de sus variaciones no son directamente perceptibles a través de nuestros sentidos. Fenómenos como la presencia de material particulado suspendido en el aire suelen detectarse mediante instrumentos de medición y representarse a través de cifras, gráficos o indicadores.
+
+Esta situación genera una distancia entre los fenómenos que ocurren en nuestro entorno y nuestra capacidad de percibirlos directamente.
+
+Surge así la oportunidad de explorar formas alternativas de representar estos fenómenos, transformando datos ambientales en experiencias físicas y perceptibles.
+
+**Tensión:** ¿Cómo hacer perceptible un fenómeno ambiental mediante el movimiento y la interacción con un objeto físico?
+
+## Contexto / usuario-actor
+
+El proyecto se sitúa en el diseño de experiencias interactivas, tomando como referencia el arte cinético de Anthony Howe y William Darrell, y las instalaciones artísticas de Olafur Eliasson que incorporan la participación del público en la construcción de la experiencia.
+
+Se proyecta en espacios expositivos y culturales, cuyos visitantes constituyen un público diverso. Se busca despertar su curiosidad y favorecer una relación más cercana con fenómenos ambientales imperceptibles.
+
+El usuario adquiere un rol activo mediante la selección, incorporación y combinación de módulos morfológicos intercambiables, participando en la creación de composiciones cinéticas personalizadas.
+
+## Variable
+
+**Material particulado suspendido en el aire**
+
+Se selecciona el aire como medio de exploración debido a que muchas de sus condiciones pueden variar sin ser directamente perceptibles.
+
+El proyecto trabaja específicamente con la variación en la presencia de material particulado suspendido en el aire, detectado mediante un sensor óptico de partículas DSM501A.
+
+Las lecturas del sensor se utilizan como estímulos capaces de modificar el comportamiento cinético del dispositivo.
+
+## Hipótesis de solución
+
+Una plataforma cinética modular y adaptable a distintos elementos intercambiables podría favorecer la exploración y expresión de fenómenos ambientales imperceptibles, permitiendo crear composiciones personalizadas.
+
+## Objetivo del dispositivo
+
+Traducir variaciones de material particulado suspendido en el aire en comportamientos cinéticos perceptibles, a través de una plataforma interactiva, modular, de bajo costo y código abierto, que permita crear y personalizar composiciones mediante la incorporación, intercambio y combinación de distintas morfologías.
+
+---
+
+# 02. Desarrollo conceptual del dispositivo
+
+## Evolución de la propuesta
+
+Inicialmente, el proyecto planteaba el desarrollo de un organismo artificial capaz de expresar las condiciones del aire mediante cambios en su comportamiento corporal, dirigido a niños y niñas en un contexto educativo.
+
+Durante el desarrollo, la propuesta se reformuló hacia una plataforma de creación cinética modular, manteniendo la intención de traducir fenómenos ambientales imperceptibles en comportamientos físicos.
+
+Esta reformulación desplaza el énfasis desde el comportamiento de un organismo individual hacia la construcción de composiciones morfológicas mediante la participación del usuario. Asimismo, se amplía el contexto de uso hacia espacios expositivos y culturales.
+
+## Propuesta de diseño
+
+**Morfologías Reactivas** consiste en una plataforma cinética que incorpora un sistema de engranajes accionado por un motorreductor, cuya velocidad se modifica según las variaciones de material particulado detectadas en el entorno.
+
+La plataforma incorpora pinzas flexibles de distintos tamaños que permiten sujetar e intercambiar elementos morfológicos, facilitando la creación de diferentes composiciones sobre una misma estructura mecánica.
+
+El comportamiento cinético responde a las condiciones ambientales, mientras que la configuración formal depende de las decisiones del usuario.
+
+## Principios de diseño
+
+| Principio | Aplicación en el dispositivo |
+| --- | --- |
+| Sensibilidad ambiental | Detección de material particulado suspendido en el aire. |
+| Expresión cinética | Variación de la velocidad de movimiento. |
+| Modularidad | Incorporación de elementos intercambiables. |
+| Personalización | Creación de composiciones propias. |
+| Participación | Intervención directa del usuario. |
+| Accesibilidad | Bajo costo y código abierto como criterios de desarrollo. |
+
+## Relación entre entorno, dispositivo y usuario
+
+```mermaid
+flowchart TD
+    A[Entorno] --> B[Variaciones ambientales]
+    C[Usuario] --> D[Seleccion y combinacion de morfologias]
+    B --> E[Plataforma cinetica modular]
+    D --> E
+    E --> F[Composicion morfologica reactiva]
+```
+
+---
+
+# 03. Desarrollo del prototipo
+
+## Sistema mecánico
+
+El prototipo está compuesto por una plataforma circular que contiene un sistema de engranajes accionado por un motorreductor DC de 12 V y 30 RPM.
+
+El sistema permite transmitir el movimiento hacia distintos puntos de la plataforma, generando una base mecánica común para las morfologías intercambiables.
+
+La velocidad de rotación del mecanismo es regulada electrónicamente según las lecturas del sensor de partículas.
+
+### Componentes estructurales
+
+- Base inferior.
+- Estructura de soporte de engranajes.
+- Sistema de engranajes.
+- Cubierta superior.
+- Pinzas flexibles.
+- Módulos morfológicos intercambiables.
+
+## Sistema de sujeción
+
+Se incorporan pinzas flexibles de distintos tamaños como sistema de unión entre la plataforma cinética y los elementos morfológicos.
+
+Su función es permitir la incorporación, extracción y sustitución de distintas piezas, favoreciendo la personalización del dispositivo sin modificar su estructura mecánica principal.
+
+El diseño de las pinzas continúa en proceso de ajuste.
+
+## Sistema electrónico
+
+El sistema electrónico permite detectar las variaciones de material particulado, procesar las lecturas obtenidas y regular la velocidad del motorreductor mediante una señal PWM.
+
+### Componentes electrónicos
+
+| Componente | Función |
+| --- | --- |
+| Sensor DSM501A | Detección óptica de partículas suspendidas en el aire. |
+| Arduino UNO | Procesamiento de datos y control del sistema. |
+| Módulo MOSFET PWM SW-M221 | Control de la alimentación del motor mediante PWM. |
+| Motorreductor DC 12 V / 30 RPM | Accionamiento del sistema de engranajes. |
+| Fuente de alimentación 12 V DC | Alimentación del motor. |
+| Adaptador jack DC | Conexión de la fuente de alimentación. |
+
+## Principio de funcionamiento
+
+El sensor DSM501A detecta la presencia de partículas suspendidas en el aire y entrega una señal digital cuya duración de pulsos LOW es registrada por Arduino.
+
+A partir de esta información se calcula un índice experimental de partículas, que permite establecer distintos estados de funcionamiento.
+
+Arduino asigna a cada estado un valor PWM, regulando mediante el módulo MOSFET la velocidad del motorreductor y, consecuentemente, el movimiento de las morfologías.
+
+### Secuencia de funcionamiento
+
+| Etapa | Descripción |
+| --- | --- |
+| 01. Fenómeno | Material particulado suspendido en el aire. |
+| 02. Variable | Variación en la presencia de partículas. |
+| 03. Sensor | Sensor óptico DSM501A. |
+| 04. Dato | Señal digital: duración de los pulsos LOW. |
+| 05. Procesamiento | Arduino UNO: cálculo del índice y asignación de estados. |
+| 06. Actuación | Motorreductor y sistema de engranajes. |
+| 07. Respuesta | Movimiento de las morfologías. |
+
+```mermaid
+flowchart TD
+    A[Material particulado en el aire] --> B[Sensor DSM501A]
+    B --> C[Lectura de pulsos LOW]
+    C --> D[Procesamiento Arduino UNO]
+    D --> E[Regulacion PWM]
+    E --> F[Motorreductor]
+    F --> G[Sistema de engranajes]
+    G --> H[Movimiento de las morfologias]
+```
+
+## Circuito esquemático
+
+El circuito integra el sensor DSM501A, Arduino UNO, el módulo MOSFET y el motorreductor.
+
+El sensor se conecta a Arduino para registrar las lecturas ambientales. Arduino procesa la información y genera una señal PWM mediante el pin D3, que es recibida por el módulo MOSFET para controlar el motorreductor.
+
+El motor cuenta con una fuente de alimentación externa de 12 V DC.
+
+### Conexiones principales
+
+| Elemento | Conexión |
+| --- | --- |
+| Sensor DSM501A | Alimentación de 5 V, GND y señal digital D8. |
+| Arduino UNO | Procesamiento de señal y salida PWM D3. |
+| Módulo MOSFET | Señal PWM, GND y alimentación externa. |
+| Motorreductor | Salida del módulo MOSFET. |
+| Fuente de alimentación | 12 V DC. |
+
+---
+
+# 04. Programación y comportamiento cinético
+
+## Procesamiento de datos
+
+El programa registra la duración de los pulsos LOW provenientes del sensor DSM501A durante intervalos de 10 segundos.
+
+Una vez transcurrido este periodo, se calcula la proporción de tiempo en estado LOW y se obtiene un índice experimental de partículas.
+
+Según el resultado, Arduino establece uno de tres estados de funcionamiento y asigna un valor PWM para controlar la velocidad del motor.
+
+## Estados del dispositivo
+
+Se establece una relación inversa entre el índice experimental de partículas y la intensidad del movimiento cinético.
+
+Una menor presencia de partículas se asocia a un movimiento rápido y vital, mientras que un aumento en el índice genera un movimiento progresivamente más lento y debilitado.
+
+| Presencia de partículas | Índice experimental | PWM | Comportamiento |
+| --- | --- | --- | --- |
+| 🟢 Baja | 0–999 | 255 | Movimiento rápido y vital. |
+| 🟡 Media | 1.000–1.999 | 100 | Movimiento moderado. |
+| 🔴 Alta | 2.000–12.500 | 30 | Movimiento lento y debilitado. |
+
+Los valores establecidos corresponden a umbrales experimentales de funcionamiento del prototipo y se encuentran en proceso de calibración. No corresponden a mediciones calibradas de concentración de material particulado ni a categorías oficiales de calidad del aire.
+
+## Diagrama de flujo de programación
+
+```mermaid
+flowchart TD
+    A[Inicio] --> B[Configurar pines y comunicacion serial]
+    B --> C[Motor detenido PWM 0]
+    C --> D[Leer senal LOW del sensor DSM501A]
+    D --> E[Acumular duracion LOW]
+    E --> F{Han transcurrido 10 segundos?}
+    F -->|No| D
+    F -->|Si| G[Calcular ratio LOW e indice experimental]
+    G --> H[Mostrar lectura en monitor serial]
+    H --> I{Indice menor que 1000?}
+    I -->|Si| J[Presencia baja - PWM 255]
+    I -->|No| K{Indice menor que 2000?}
+    K -->|Si| L[Presencia media - PWM 100]
+    K -->|No| M[Presencia alta - PWM 30]
+    J --> N{Primer arranque?}
+    L --> N
+    M --> N
+    N -->|Si| O[Impulso PWM 50 durante 0.3 segundos]
+    N -->|No| P[Aplicar PWM objetivo]
+    O --> P
+    P --> Q[Reiniciar acumulador y ventana de medicion]
+    Q --> D
+```
+
+## Lenguaje cinético
+
+La velocidad de movimiento constituye el principal recurso expresivo del dispositivo.
+
+Se explora la percepción de vitalidad mediante distintas intensidades de movimiento, estableciendo una relación entre las variaciones ambientales y el comportamiento físico de las morfologías.
+
+La disminución de la velocidad busca representar un estado de debilitamiento, mientras que un movimiento más rápido se vincula con una mayor percepción de vitalidad.
+
+| Estado | Intención expresiva |
+| --- | --- |
+| Movimiento rápido | Vitalidad. |
+| Movimiento moderado | Estado intermedio. |
+| Movimiento lento | Debilitamiento. |
+
+---
+
+# 05. Interacción con el usuario
+
+La interacción se desarrolla mediante la incorporación y combinación de módulos morfológicos sobre la plataforma cinética.
+
+El usuario puede intervenir en la configuración formal del dispositivo, mientras que las condiciones ambientales determinan su comportamiento cinético.
+
+Esta relación permite generar distintas composiciones a partir de una misma plataforma, favoreciendo la exploración formal y la creación colectiva.
+
+## Secuencia de interacción
+
+1. Seleccionar los elementos morfológicos.
+2. Incorporar las piezas mediante las pinzas flexibles.
+3. Combinar los elementos para crear una composición personalizada.
+4. Observar su comportamiento cinético.
+5. Explorar nuevas configuraciones mediante el intercambio de piezas.
+
+```mermaid
+flowchart LR
+    A[Seleccionar] --> B[Insertar]
+    B --> C[Combinar]
+    C --> D[Observar]
+    D --> A
+```
+
+## Modularidad y personalización
+
+La modularidad permite que una misma plataforma mecánica admita diferentes configuraciones morfológicas.
+
+La incorporación de piezas intercambiables abre la posibilidad de explorar distintas formas, tamaños, materialidades y composiciones, ampliando las alternativas expresivas del dispositivo.
+
+El sistema de sujeción busca facilitar estas transformaciones sin requerir modificaciones en el mecanismo principal.
+
+---
+
+# 06. Resultados y evaluación del prototipo
+
+## Resultados obtenidos
+
+Se obtuvo un sistema de engranajes funcional, capaz de operar a distintas velocidades de giro mediante el control PWM del motorreductor.
+
+El prototipo permite explorar la traducción de las lecturas ambientales en comportamientos cinéticos diferenciados.
+
+Actualmente, el sistema se encuentra en proceso de calibración y ajuste de sus componentes mecánicos.
+
+## Problemas encontrados
+
+### Dificultad de arranque a baja velocidad
+
+El motor presenta dificultades para iniciar el movimiento del sistema de engranajes cuando se utilizan valores PWM bajos.
+
+Como parte de la estrategia de programación, se incorpora un impulso inicial de PWM 50 durante 0,3 segundos antes de aplicar el valor correspondiente al estado detectado.
+
+### Inestabilidad del sistema de engranajes
+
+Se identifican problemas de estabilidad en el mecanismo, por lo que se requiere revisar el diseño de la estructura de soporte y la carcasa.
+
+### Sistema de sujeción
+
+Las pinzas flexibles requieren ajustes para optimizar la incorporación y sujeción de los módulos morfológicos intercambiables.
+
+## Evaluación y aspectos por mejorar
+
+| Problema encontrado | Acción pendiente |
+| --- | --- |
+| Dificultad de arranque a baja velocidad. | Calibrar valores PWM e impulso de arranque. |
+| Inestabilidad de engranajes. | Rediseñar carcasa y estructura de soporte. |
+| Ajustes en las pinzas flexibles. | Optimizar el sistema de sujeción. |
+| Desarrollo de composiciones morfológicas. | Crear módulos intercambiables para demostración. |
+
+## Próximas etapas
+
+- [ ] Calibrar las velocidades de funcionamiento.
+- [ ] Ajustar los umbrales del índice experimental de partículas.
+- [ ] Evaluar el impulso de arranque del motor.
+- [ ] Rediseñar la carcasa.
+- [ ] Optimizar la estructura de soporte de engranajes.
+- [ ] Ajustar el diseño de las pinzas flexibles.
+- [ ] Crear módulos morfológicos para demostración.
+
+---
+
+# 07. Referentes
+
+## Referente 01 — pneumOS
+
+**pneumOS — The Knowledge of the Air is Open Source**
+
+*pneumOS* es una instalación interactiva creada por Oriana Persico, definida como un órgano cibernético que respira con la ciudad y busca sensibilizar a sus habitantes sobre el bienestar del aire.
+
+La instalación es animada por datos de calidad del aire de Rávena. Está compuesta por cinco membranas sonoras y una bolsa de respiración, que transforman los datos provenientes de estaciones de monitoreo en movimiento y sonido.
+
+A partir de estos datos se genera una «gramática de la respiración»: cuando el aire se acerca a los estándares establecidos, la respiración es pausada y el sonido más limpio; a medida que aumenta la contaminación, la respiración se acelera y el sonido se vuelve más ruidoso.
+
+De esta manera, la información sobre la calidad del aire se convierte en una experiencia perceptible, donde las personas pueden interpretar el estado del aire observando el comportamiento expresivo del órgano.
+
+### Relevancia para el proyecto
+
+Se rescata la traducción de datos ambientales en comportamientos físicos y expresivos, utilizando el movimiento como recurso para hacer perceptible un fenómeno invisible.
+
+Este principio se incorpora en Morfologías Reactivas mediante la variación de la velocidad de movimiento de las piezas que componen la plataforma cinética.
+
+![pneumOS - órgano cibernético](../imagenes/S01/pneumos-01.png)
+
+![pneumOS - sistema respiratorio](../imagenes/S01/pneumos-02.png)
+
+![pneumOS - interacción y comportamiento](../imagenes/S01/pneumos-04.png)
+
+[Ver proyecto — pneumOS](https://www.he-r.it/project/pneumos/)
+
 
