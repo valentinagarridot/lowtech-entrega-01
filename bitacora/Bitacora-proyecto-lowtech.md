@@ -1,3 +1,5 @@
+Bitacora-proyecto-lowtech.md 
+
 # Morfologías Reactivas
 
 **Plataforma modular de creación cinética sensible al entorno.**
