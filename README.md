@@ -1,56 +1,95 @@
-# lowtech-entrega-01
-# Organismo artificial para la percepción ambiental
 
-## dispositivos lowtech e interfaces interactivas 
+# Morfologías Reactivas
 
-**Equipo:** 3
-**Problematica:**  Percepción de fenómenos ambientales imperceptibles 
+### Plataforma modular de creación cinética sensible al entorno
 
-![Foto del equipo](imagenes/S01/ValentinaG)
+**Curso:** Dispositivos Low-Tech e Interfaces Interactivas  
+**Equipo:** 3  
+**Estudiante:** Valentina Garrido Torres  
+**Problemática:** Percepción de fenómenos ambientales imperceptibles
+
+---
+<img width="1200" height="1600" alt="2c800804-587a-4932-9059-ac293b9cb87e" src="https://github.com/user-attachments/assets/c8db39da-0761-432f-9dcb-a144732a3344" />
+
 
 ## Descripción
 
-El proyecto explora cómo fenómenos ambientales que no son directamente perceptibles pueden acercarse a **niños y niñas de 3.º a 6.º básico en un contexto educativo**. A través de un organismo artificial capaz de percibir condiciones del ambiente y expresarlas mediante cambios en su comportamiento, se busca generar una experiencia física e interactiva que favorezca la observación, interpretación y aprendizaje ambiental **en la sala de clases**.
+**Morfologías Reactivas** es una plataforma cinética modular que explora cómo las variaciones ambientales imperceptibles pueden traducirse en comportamientos físicos observables.
+
+El dispositivo utiliza un sensor de partículas suspendidas en el aire, un sistema de procesamiento electrónico y un mecanismo de engranajes que modifica su velocidad de movimiento según las condiciones detectadas.
+
+A través de un sistema de piezas intercambiables, las personas pueden seleccionar, combinar o crear autónomamente distintas morfologías utilizando materiales cotidianos, construyendo composiciones propias sobre una misma plataforma.
+
+La propuesta explora la creación de pequeños ecosistemas artificiales en movimiento, vinculando información ambiental, experimentación material y participación activa.
 
 ## Equipo
 
-| Integrantes |
-|---|
+| Integrante |
+| --- |
 | Valentina Garrido Torres |
+![Foto del equipo](imagenes/S01/ValentinaG)
 
 
+## Desafío o problemática
 
-## Desafío o problematica  inicial
+Diversas condiciones ambientales se encuentran en constante transformación, pero muchas de sus variaciones no pueden percibirse directamente mediante nuestros sentidos.
 
-Muchas condiciones ambientales cambian constantemente, pero sus variaciones **no siempre pueden percibirse directamente**. Para comprenderlas solemos recurrir a instrumentos de medición y representaciones como cifras, gráficos o indicadores, generando una distancia entre estos fenómenos y nuestra experiencia directa del entorno.
-En un contexto educativo, surge el **desafío de acercar estas condiciones ambientales a una experiencia más perceptible y comprensible para niños y niñas**, favoreciendo no solo su observación e interpretación, sino también una mayor conciencia sobre lo que ocurre en su entorno.
+Para comprenderlas recurrimos habitualmente a instrumentos de medición y representaciones como cifras, gráficos o indicadores, generando una distancia entre los fenómenos que ocurren en el entorno y nuestra experiencia directa de ellos.
 
+Desde esta problemática surge la oportunidad de explorar otras formas de representación ambiental, utilizando el movimiento y la interacción física como recursos para hacer perceptibles estas variaciones.
 
-## Objetivo 
+**Desafío de diseño:** ¿Cómo hacer perceptible un fenómeno ambiental mediante el movimiento y la interacción con un objeto físico?
 
-Explorar el desarrollo de un organismo artificial interactivo capaz de detectar condiciones ambientales y traducir sus variaciones en un **lenguaje corporal perceptible**, como medio para abordar este desafío desde una experiencia física e interactiva.
+## Objetivo
+
+Desarrollar una plataforma cinética modular, interactiva, de bajo costo y código abierto, capaz de traducir variaciones de material particulado suspendido en el aire en comportamientos físicos perceptibles, permitiendo la creación y configuración de distintas composiciones morfológicas.
+
 ### Objetivo SMART
 
-**S — Específico:** Desarrollar y explorar un organismo artificial interactivo capaz de detectar condiciones ambientales y traducirlas en un lenguaje corporal perceptible.
+**S — Específico:** Desarrollar una plataforma cinética modular que detecte variaciones de material particulado y las traduzca en cambios de velocidad de movimiento, incorporando elementos morfológicos intercambiables.
 
-**M — Medible:** Desarrollar un prototipo capaz de medir al menos una variable ambiental y traducir sus variaciones en respuestas físicas observables.
+**M — Medible:** Construir un prototipo funcional capaz de registrar una variable ambiental, generar al menos tres estados de movimiento diferenciados y permitir la incorporación e intercambio de elementos morfológicos.
 
-**A — Alcanzable:** El prototipo será desarrollado mediante sensores, microcontroladores y sistemas de actuación disponibles para la experimentación durante el curso.
+**A — Alcanzable:** Utilizar componentes electrónicos accesibles, un mecanismo de engranajes fabricado mediante impresión 3D y materiales cotidianos para la construcción de las morfologías.
 
-**R — Relevante:** Permite explorar una forma física e interactiva de acercar fenómenos ambientales poco perceptibles a niños y niñas en un contexto educativo.
+**R — Relevante:** Explorar formas alternativas de representar fenómenos ambientales imperceptibles, vinculando información del entorno, movimiento físico y participación de las personas.
 
-**T — Temporal:** El desarrollo y evaluación del prototipo se realizará durante el semestre académico.
-
+**T — Temporal:** Desarrollar, prototipar y evaluar el sistema durante el semestre académico.
 
 ## Usuarios y contexto
 
-El proyecto está dirigido inicialmente a **niños y niñas de 3.º a 6.º básico**, y se sitúa en un **contexto educativo**, considerando la sala de clases como primer espacio de exploración.
+El proyecto se dirige a un público general, sin requerir conocimientos especializados sobre medición ambiental, electrónica o sistemas mecánicos.
 
-En estos niveles, la asignatura de **Ciencias Naturales** aborda progresivamente la observación y comprensión del entorno, incorporando contenidos relacionados con el medioambiente y su cuidado. Este contexto permite vincular el dispositivo con instancias de aprendizaje donde los niños puedan **observar, explorar e interpretar fenómenos ambientales a partir de su entorno cercano**.
+Se plantea una experiencia participativa en la que las personas pueden seleccionar elementos existentes o crear sus propias morfologías, incorporándolas y combinándolas sobre una plataforma cinética.
 
+Los espacios expositivos y culturales, como museos, galerías y centros culturales, se consideran posibles contextos de implementación, al permitir experiencias abiertas de observación, experimentación y creación colectiva.
 
+## Principio de funcionamiento
 
-## Índice de la bitácora
+El sensor DSM501A registra variaciones de partículas suspendidas en el aire. Estas lecturas son procesadas mediante Arduino Uno y traducidas en señales PWM que regulan la velocidad de un motorreductor conectado a un sistema de engranajes.
 
-- [S01 - Entrega 01](bitacora/S01.md)
+En la configuración final, se establece una relación inversa entre el índice experimental de partículas y la velocidad del movimiento:
+
+| Presencia de partículas | Comportamiento |
+| --- | --- |
+| Baja | Movimiento rápido y vital |
+| Media | Movimiento moderado |
+| Alta | Movimiento lento y debilitado |
+
+Los valores utilizados corresponden a umbrales experimentales y no representan categorías oficiales de calidad del aire.
+
+## Documentación del proyecto
+
+El repositorio contiene el registro del proceso de diseño, las etapas de prototipado, los componentes electrónicos, las exploraciones morfológicas y los archivos de fabricación digital.
+
+### Índice
+
+- [Bitácora de desarrollo del proyecto](bitacora/Bitacora-proyecto-lowtech.md)
+- [Modelos 3D para impresión](modelos-3D/)
+- [Registro fotográfico](imagenes/bitacora/)
+
+---
+
+**Morfologías Reactivas — Dispositivos Low-Tech e Interfaces Interactivas**
+
 
