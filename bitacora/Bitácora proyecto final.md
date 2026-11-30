@@ -638,8 +638,9 @@ flowchart TD
 La integración final del prototipo considera la disposición conjunta de los componentes electrónicos, el sistema mecánico y la carcasa, permitiendo observar cómo se articulan las distintas capas del dispositivo en una misma estructura.
 
 **Vista interior del prototipo**
+<img width="1086" height="1448" alt="image" src="https://github.com/user-attachments/assets/80db349a-abae-41b2-b863-a654d35e012a" />
 
-(AQUÍ INSERTAR FOTOGRAFÍA DEL INTERIOR CON CABLEADO Y COMPONENTES)
+<img width="1086" height="1448" alt="image" src="https://github.com/user-attachments/assets/2acc6e2f-c0d6-448f-85ba-c78e55723033" />
 
 ### Registro del prototipo final
 
