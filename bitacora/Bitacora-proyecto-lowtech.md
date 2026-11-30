@@ -194,8 +194,6 @@ Se incorporó además un impulso de arranque de PWM 50 durante 300 milisegundos,
 
 El siguiente código corresponde a la configuración utilizada en el primer prototipo, que se mantuvo durante las pruebas iniciales de la plataforma de engranajes del segundo prototipo.
 ```cpp
-const int sensorPolvo = 8;
-const int motor = 3;
 
 // 
 const int sensorPolvo = 8;
@@ -569,6 +567,23 @@ El movimiento generado por el motor se transmite a través del sistema de engran
 
 El sistema conserva el principio de funcionamiento de las etapas anteriores, incorporando mejoras mecánicas y una nueva configuración de alimentación.
 
+
+### Ajuste del comportamiento cinético
+
+Durante las pruebas del sistema se modificó la relación entre las lecturas ambientales y la velocidad de movimiento.
+
+En las primeras versiones, un aumento en el índice experimental de partículas producía un incremento en la velocidad del motor. Posteriormente, se invirtió esta relación para establecer un comportamiento expresivo asociado a la vitalidad del ecosistema artificial.
+
+De esta manera, las lecturas más bajas se traducen en movimientos rápidos, mientras que las lecturas más altas generan movimientos progresivamente más lentos.
+
+| Presencia de partículas | Índice experimental | PWM | Comportamiento |
+| --- | --- | --- | --- |
+| Baja | 0–999 | 255 | Movimiento rápido y vital |
+| Media | 1.000–1.999 | 100 | Movimiento moderado |
+| Alta | 2.000–12.500 | 30 | Movimiento lento y debilitado |
+
+Estos valores corresponden a umbrales experimentales del prototipo y no representan categorías oficiales de calidad del aire.
+
 **Secuencia de funcionamiento**
 
 | Etapa | Descripción |
@@ -593,6 +608,13 @@ flowchart TD
     F --> G[Sistema de engranajes]
     G --> H[Movimiento de las morfologias]
 ```
+### Montaje integrado del sistema
+
+La integración final del prototipo considera la disposición conjunta de los componentes electrónicos, el sistema mecánico y la carcasa, permitiendo observar cómo se articulan las distintas capas del dispositivo en una misma estructura.
+
+**Vista interior del prototipo**
+
+(AQUÍ INSERTAR FOTOGRAFÍA DEL INTERIOR CON CABLEADO Y COMPONENTES)
 
 ### Registro del prototipo final
 
@@ -619,6 +641,107 @@ La exploración formal y material permitió desarrollar un conjunto de morfolog�
 De esta manera, el prototipo integra sensado ambiental, procesamiento electrónico, transmisión mecánica y configuración morfológica en una plataforma cinética modular, permitiendo explorar distintas composiciones y comportamientos a partir de una misma estructura.
 
 
+# 04. Interacción con el usuario
+
+La interacción con el dispositivo se plantea como una experiencia abierta de creación, experimentación y composición morfológica.
+
+El usuario puede seleccionar elementos existentes o desarrollar sus propias morfologías de manera autónoma, utilizando materiales cotidianos y explorando diferentes formas, texturas, tamaños y combinaciones.
+
+Posteriormente, estos elementos pueden incorporarse a la plataforma mediante un sistema de sujeción intercambiable, permitiendo construir distintas composiciones sobre una misma estructura mecánica.
+
+De esta manera, el usuario participa tanto en la creación de los elementos como en la configuración visual del dispositivo, mientras que las condiciones ambientales determinan el comportamiento cinético del conjunto.
+
+## Secuencia de interacción
+
+La experiencia contempla distintas posibilidades de participación:
+
+**01. Crear o seleccionar**
+
+El usuario puede elaborar sus propias morfologías mediante la experimentación con materiales accesibles, o seleccionar elementos previamente construidos.
+
+**02. Incorporar**
+
+Las piezas se insertan sobre la plataforma mediante los sistemas de sujeción intercambiables.
+
+**03. Componer**
+
+El usuario organiza y combina los elementos, explorando diferentes configuraciones, alturas, formas y materialidades.
+
+**04. Observar**
+
+La composición adquiere movimiento mediante el sistema de engranajes, cuyo comportamiento responde a las variaciones ambientales registradas.
+
+**05. Reconfigurar**
+
+Los elementos pueden retirarse, intercambiarse o modificarse, permitiendo desarrollar nuevas composiciones y continuar experimentando.
+
+## Diagrama de interacción
+
+```mermaid
+flowchart TD
+    A[Usuario] --> B{Forma de participación}
+    B --> C[Crear morfologías propias]
+    B --> D[Seleccionar elementos existentes]
+    C --> E[Incorporar a la plataforma]
+    D --> E
+    E --> F[Combinar y componer]
+    F --> G[Observar comportamiento cinético]
+    G --> H[Modificar o reconfigurar]
+    H --> B
+```
+
+## Modularidad y creación autónoma
+
+La modularidad permite que una misma plataforma mecánica admita diferentes configuraciones, sin requerir modificaciones en su mecanismo principal.
+
+El sistema de sujeción busca facilitar la incorporación de elementos de distintas procedencias, incluyendo piezas elaboradas por los propios usuarios.
+
+De esta manera, la plataforma funciona como una base abierta de experimentación, donde cada persona puede explorar sus propias posibilidades creativas y desarrollar composiciones únicas.
+
+La experiencia no se limita a observar un dispositivo en movimiento, sino que incorpora la creación y transformación de los elementos que lo componen, estableciendo una relación entre la intervención personal, el comportamiento físico y las condiciones del entorno.
+
+**Registro de interacción**
+
+<img width="1086" height="427" alt="image" src="https://github.com/user-attachments/assets/5fcec8e6-bcdf-43d3-955a-e56c36c66e57" />
 
 
+---
+
+# 05. Resultados y evaluación del proyecto
+
+## Resultados obtenidos
+
+El desarrollo de Morfologías Reactivas permitió integrar un sistema de detección ambiental, procesamiento electrónico y transmisión mecánica en una plataforma cinética modular.
+
+A través de tres etapas de prototipado, se exploró la traducción de variaciones ambientales en movimiento, el desarrollo de una plataforma de engranajes y la optimización de sus componentes mecánicos.
+
+La incorporación de bujes, el rediseño de los ejes y las mejoras en los sistemas de sujeción permitieron abordar las dificultades identificadas durante las pruebas.
+
+Paralelamente, la exploración con materiales cotidianos permitió desarrollar un conjunto de morfologías de inspiración orgánica, configuradas como un pequeño ecosistema artificial en movimiento.
+
+## Evaluación del proceso
+
+El proceso evidenció la importancia de considerar las condiciones reales de funcionamiento de un mecanismo, especialmente cuando se incorporan elementos que modifican la carga y distribución del peso.
+
+Las pruebas también permitieron comprender la relación entre las decisiones técnicas y la expresión física del dispositivo, donde aspectos como la velocidad, la estabilidad y la configuración morfológica influyen en el comportamiento observable.
+
+Desde la dimensión participativa, la plataforma propone un sistema abierto que permite tanto seleccionar elementos existentes como crear nuevas morfologías de manera autónoma.
+
+## Limitaciones y proyecciones
+
+Si bien el prototipo permitió explorar la integración de los distintos sistemas, se identifican oportunidades para continuar su desarrollo:
+
+- Optimizar el arranque del motorreductor frente a diferentes cargas mecánicas.
+- Continuar evaluando la estabilidad de engranajes y elementos de sujeción.
+- Ampliar las posibilidades de creación morfológica mediante nuevas materialidades y técnicas.
+- Profundizar en la calibración del sensor y los umbrales experimentales.
+- Evaluar la experiencia de interacción con usuarios en contextos expositivos y culturales.
+
+## Conclusión
+
+Morfologías Reactivas explora la posibilidad de hacer perceptibles fenómenos ambientales mediante comportamientos físicos y experiencias participativas.
+
+La plataforma integra sensado ambiental, movimiento mecánico y creación morfológica, permitiendo construir distintas composiciones sobre una misma estructura.
+
+El proyecto propone una aproximación a la información ambiental desde la experimentación y la interacción, donde las personas no solo observan un sistema reactivo, sino que también pueden participar en la creación de las formas que lo componen.
 
