@@ -22,14 +22,43 @@ Surge así la oportunidad de explorar formas alternativas de representar estos f
 
 **Tensión:** ¿Cómo hacer perceptible un fenómeno ambiental mediante el movimiento y la interacción con un objeto físico?
 
-## Contexto / usuario-actor
+# Contexto / usuario-actor
 
-El proyecto se sitúa en el diseño de experiencias interactivas, tomando como referencia el arte cinético de Anthony Howe y William Darrell, y las instalaciones artísticas de Olafur Eliasson que incorporan la participación del público en la construcción de la experiencia.
+Las personas conviven diariamente con fenómenos ambientales cuyas variaciones no siempre pueden percibir directamente. Aunque estas condiciones forman parte de su entorno cotidiano, su observación e interpretación suelen depender de instrumentos de medición y representaciones técnicas, como cifras, gráficos e indicadores.
 
-Se proyecta en espacios expositivos y culturales, cuyos visitantes constituyen un público diverso. Se busca despertar su curiosidad y favorecer una relación más cercana con fenómenos ambientales imperceptibles.
+Desde esta perspectiva, surge la oportunidad de explorar otras formas de aproximación a la información ambiental, que permitan a personas sin conocimientos especializados relacionarse con estos fenómenos mediante experiencias físicas, sensoriales y participativas.
 
-El usuario adquiere un rol activo mediante la selección, incorporación y combinación de módulos morfológicos intercambiables, participando en la creación de composiciones cinéticas personalizadas.
+La participación activa permite ampliar esta relación, pasando de la observación de información a la exploración de sus manifestaciones físicas, donde las personas pueden intervenir, experimentar y observar distintas respuestas.
 
+En este contexto, los espacios expositivos y culturales, como museos, galerías y centros culturales, se presentan como posibles escenarios para desarrollar experiencias abiertas a un público diverso, favoreciendo la exploración y la interacción con fenómenos ambientales.
+
+# Referentes
+
+## Referente 01 — pneumOS
+
+**pneumOS — The Knowledge of the Air is Open Source**
+
+*pneumOS* es una instalación interactiva creada por Oriana Persico, definida como un órgano cibernético que respira con la ciudad y busca sensibilizar a sus habitantes sobre el bienestar del aire.
+
+La instalación es animada por datos de calidad del aire de Rávena. Está compuesta por cinco membranas sonoras y una bolsa de respiración, que transforman los datos provenientes de estaciones de monitoreo en movimiento y sonido.
+
+A partir de estos datos se genera una «gramática de la respiración»: cuando el aire se acerca a los estándares establecidos, la respiración es pausada y el sonido más limpio; a medida que aumenta la contaminación, la respiración se acelera y el sonido se vuelve más ruidoso.
+
+De esta manera, la información sobre la calidad del aire se convierte en una experiencia perceptible, donde las personas pueden interpretar el estado del aire observando el comportamiento expresivo del órgano.
+
+### Relevancia para el proyecto
+
+Se rescata la traducción de datos ambientales en comportamientos físicos y expresivos, utilizando el movimiento como recurso para hacer perceptible un fenómeno invisible.
+
+Este principio se incorpora en Morfologías Reactivas mediante la variación de la velocidad de movimiento de las piezas que componen la plataforma cinética.
+
+![pneumOS - órgano cibernético](../imagenes/S01/pneumos-01.png)
+
+![pneumOS - sistema respiratorio](../imagenes/S01/pneumos-02.png)
+
+![pneumOS - interacción y comportamiento](../imagenes/S01/pneumos-04.png)
+
+[Ver proyecto — pneumOS](https://www.he-r.it/project/pneumos/)
 ## Variable
 
 **Material particulado suspendido en el aire**
@@ -52,13 +81,13 @@ Traducir variaciones de material particulado suspendido en el aire en comportami
 
 # 02. Desarrollo conceptual del dispositivo
 
-## Evolución de la propuesta
+## Aproximación conceptual
 
-Inicialmente, el proyecto planteaba el desarrollo de un organismo artificial capaz de expresar las condiciones del aire mediante cambios en su comportamiento corporal, dirigido a niños y niñas en un contexto educativo.
+La propuesta explora la posibilidad de traducir variaciones ambientales en comportamientos físicos perceptibles, utilizando el movimiento como medio de expresión de información que normalmente se representa mediante cifras o indicadores.
 
-Durante el desarrollo, la propuesta se reformuló hacia una plataforma de creación cinética modular, manteniendo la intención de traducir fenómenos ambientales imperceptibles en comportamientos físicos.
+Se plantea el desarrollo de un sistema cinético modular, en el que distintas piezas y morfologías pueden combinarse para construir composiciones físicas variables.
 
-Esta reformulación desplaza el énfasis desde el comportamiento de un organismo individual hacia la construcción de composiciones morfológicas mediante la participación del usuario. Asimismo, se amplía el contexto de uso hacia espacios expositivos y culturales.
+De esta manera, el dispositivo busca establecer una relación entre las condiciones del entorno, el movimiento y la participación de las personas, permitiendo explorar distintas configuraciones y observar sus comportamientos.
 
 ## Propuesta de diseño
 
@@ -93,6 +122,94 @@ flowchart TD
 ---
 
 # 03. Desarrollo del prototipo
+
+## Prototipo 01 — Exploración electrónica y mecánica
+
+### Hipótesis del prototipado
+
+Se plantea una primera exploración funcional para comprobar la posibilidad de detectar variaciones de material particulado suspendido en el aire y traducirlas en respuestas mecánicas perceptibles.
+
+**01. Sensado**
+
+El sensor óptico de partículas DSM501A puede detectar variaciones de material particulado en el aire y utilizarlas como estímulos para un sistema reactivo.
+
+**02. Traducción**
+
+Las señales del sensor pueden procesarse mediante programación y traducirse en distintos movimientos mecánicos a través de un sistema motorizado.
+
+**03. Expresión**
+
+Los movimientos pueden evocar animacidad mediante gestos y comportamientos asociados a estados como la calma o la alerta, comunicando variaciones en las condiciones ambientales.
+
+### Primer prototipo funcional
+
+Se desarrolló un primer prototipo para comprobar la integración entre sensado ambiental, procesamiento electrónico y actuación mecánica.
+
+El sistema incorporó un sensor óptico de partículas DSM501A, un Arduino Uno, un módulo MOSFET PWM SW-M221 y un motorreductor DC de 12 V y 30 RPM.
+
+Como primera exploración física, se utilizó una bombilla con una flor en su extremo superior, conectada directamente al eje de salida del motorreductor. Esta configuración permitió observar cómo las variaciones de velocidad del motor se traducían en cambios en el movimiento de la flor, sin incorporar mecanismos adicionales de transmisión.
+
+El Arduino se alimentaba mediante una conexión USB al computador, mientras que el motorreductor utilizaba una fuente externa de 12 V conectada mediante un adaptador jack DC.
+
+El sistema fue programado en Arduino IDE mediante lenguaje C/C++, procesando las lecturas del sensor y regulando la velocidad del motor mediante señales PWM.
+
+**Registro del primer prototipo**
+
+![Primer prototipo funcional](../imagenes/prototipo-01.jpg)
+
+### Principio de funcionamiento
+
+El sensor DSM501A registra variaciones en la presencia de partículas suspendidas en el aire. Las señales obtenidas son procesadas mediante Arduino, que asigna diferentes velocidades al motorreductor según los valores registrados.
+
+Se establecieron inicialmente tres estados experimentales de funcionamiento:
+
+| Estado | Índice experimental | Velocidad |
+| --- | --- | --- |
+| Tranquilo | Menor a 1.000 | PWM 30 |
+| Alerta | 1.000–1.999 | PWM 100 |
+| Agitado | 2.000 o más | PWM 255 |
+
+La velocidad del motor constituye la primera variable de expresión física del sistema, permitiendo generar diferentes comportamientos a partir de las lecturas ambientales.
+
+### Circuito electrónico inicial
+
+El circuito integra el sensor DSM501A, Arduino Uno, un módulo MOSFET y el motorreductor.
+
+El sensor se conecta al Arduino mediante alimentación de 5 V, GND y señal digital D8. Arduino procesa la información obtenida y genera una señal PWM desde el pin D3, utilizada para controlar la velocidad del motorreductor mediante el módulo MOSFET.
+
+El motorreductor utiliza una fuente externa de 12 V DC, mientras que el Arduino se alimenta mediante una conexión USB al computador.
+
+**Circuito esquemático del primer prototipo**
+
+![Circuito electrónico inicial](../imagenes/circuito-prototipo-01.png)
+
+### Pruebas y observaciones
+
+Se realizaron pruebas para evaluar el funcionamiento de los componentes y ajustar los parámetros de respuesta del sistema.
+
+**01. Detección de partículas**
+
+Se realizaron pruebas del sensor DSM501A en condiciones ambientales habituales de interior y ante la presencia de humo, observando variaciones en las lecturas obtenidas.
+
+**02. Control de movimiento**
+
+Se comprobó la integración entre Arduino, MOSFET y motorreductor, logrando modificar la velocidad de giro mediante señales PWM.
+
+**03. Calibración del comportamiento**
+
+Se experimentó con diferentes velocidades hasta definir tres estados: tranquilo (PWM 30), alerta (PWM 100) y agitado (PWM 255).
+
+**04. Tiempo de respuesta**
+
+Se probaron ventanas de medición de 3, 6 y 10 segundos. La medición de 10 segundos presentó un comportamiento más estable, reduciendo las activaciones ante pequeñas variaciones del entorno.
+
+### Resultados y proyección
+
+El primer prototipo permitió comprobar la integración entre sensor, procesamiento y actuación mecánica, estableciendo una relación funcional entre las lecturas ambientales y la velocidad del motor.
+
+A partir de esta exploración, se planteó investigar mecanismos capaces de transformar el giro de un único motor en movimientos múltiples y articulados, ampliando las posibilidades expresivas del sistema.
+
+Se consideraron alternativas de transmisión mecánica y técnicas de fabricación accesibles, incluyendo la impresión 3D, como punto de partida para continuar el desarrollo del dispositivo.
 
 ## Sistema mecánico
 
@@ -333,32 +450,6 @@ Las pinzas flexibles requieren ajustes para optimizar la incorporación y sujeci
 
 ---
 
-# 07. Referentes
 
-## Referente 01 — pneumOS
-
-**pneumOS — The Knowledge of the Air is Open Source**
-
-*pneumOS* es una instalación interactiva creada por Oriana Persico, definida como un órgano cibernético que respira con la ciudad y busca sensibilizar a sus habitantes sobre el bienestar del aire.
-
-La instalación es animada por datos de calidad del aire de Rávena. Está compuesta por cinco membranas sonoras y una bolsa de respiración, que transforman los datos provenientes de estaciones de monitoreo en movimiento y sonido.
-
-A partir de estos datos se genera una «gramática de la respiración»: cuando el aire se acerca a los estándares establecidos, la respiración es pausada y el sonido más limpio; a medida que aumenta la contaminación, la respiración se acelera y el sonido se vuelve más ruidoso.
-
-De esta manera, la información sobre la calidad del aire se convierte en una experiencia perceptible, donde las personas pueden interpretar el estado del aire observando el comportamiento expresivo del órgano.
-
-### Relevancia para el proyecto
-
-Se rescata la traducción de datos ambientales en comportamientos físicos y expresivos, utilizando el movimiento como recurso para hacer perceptible un fenómeno invisible.
-
-Este principio se incorpora en Morfologías Reactivas mediante la variación de la velocidad de movimiento de las piezas que componen la plataforma cinética.
-
-![pneumOS - órgano cibernético](../imagenes/S01/pneumos-01.png)
-
-![pneumOS - sistema respiratorio](../imagenes/S01/pneumos-02.png)
-
-![pneumOS - interacción y comportamiento](../imagenes/S01/pneumos-04.png)
-
-[Ver proyecto — pneumOS](https://www.he-r.it/project/pneumos/)
 
 
