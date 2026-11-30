@@ -185,6 +185,7 @@ El motorreductor utiliza una fuente externa de 12 V DC, mientras que el Arduino 
 **Circuito esquemático del primer prototipo**
 
 <img width="998" height="486" alt="Captura de pantalla 2026-11-30 013802" src="https://github.com/user-attachments/assets/e2d08ab7-f1d0-428c-a2f9-c5654543175b" />
+
 ### Programación inicial
 
 El sistema fue programado en Arduino IDE mediante lenguaje C/C++. El código registra las señales del sensor DSM501A en intervalos de 10 segundos, calcula un índice experimental de partículas y asigna tres estados de funcionamiento al motorreductor mediante señales PWM.
@@ -300,6 +301,20 @@ void loop() {
 
 ```
 
+
+### Diagrama de flujo de programación
+
+El diagrama representa la secuencia de funcionamiento del programa, desde la lectura del sensor DSM501A hasta la asignación de velocidades al motorreductor.
+
+Las lecturas se procesan en intervalos de 10 segundos y se comparan con los umbrales establecidos para determinar tres estados de funcionamiento: tranquilo, alerta y agitado.
+
+Esta lógica de programación se mantuvo durante el desarrollo del segundo prototipo.
+
+**Diagrama de flujo del sistema**
+
+<img width="454" height="874" alt="Captura de pantalla 2026-11-30 015911" src="https://github.com/user-attachments/assets/8bc4e7b6-beda-489d-9d92-5a8496693cd9" />
+
+
 ### Pruebas y observaciones
 
 Se realizaron pruebas para evaluar el funcionamiento de los componentes y ajustar los parámetros de respuesta del sistema.
@@ -328,245 +343,6 @@ A partir de esta exploración, se planteó investigar mecanismos capaces de tran
 
 Se consideraron alternativas de transmisión mecánica y técnicas de fabricación accesibles, incluyendo la impresión 3D, como punto de partida para continuar el desarrollo del dispositivo.
 
-## Sistema mecánico
-
-El prototipo está compuesto por una plataforma circular que contiene un sistema de engranajes accionado por un motorreductor DC de 12 V y 30 RPM.
-
-El sistema permite transmitir el movimiento hacia distintos puntos de la plataforma, generando una base mecánica común para las morfologías intercambiables.
-
-La velocidad de rotación del mecanismo es regulada electrónicamente según las lecturas del sensor de partículas.
-
-### Componentes estructurales
-
-- Base inferior.
-- Estructura de soporte de engranajes.
-- Sistema de engranajes.
-- Cubierta superior.
-- Pinzas flexibles.
-- Módulos morfológicos intercambiables.
-
-## Sistema de sujeción
-
-Se incorporan pinzas flexibles de distintos tamaños como sistema de unión entre la plataforma cinética y los elementos morfológicos.
-
-Su función es permitir la incorporación, extracción y sustitución de distintas piezas, favoreciendo la personalización del dispositivo sin modificar su estructura mecánica principal.
-
-El diseño de las pinzas continúa en proceso de ajuste.
-
-## Sistema electrónico
-
-El sistema electrónico permite detectar las variaciones de material particulado, procesar las lecturas obtenidas y regular la velocidad del motorreductor mediante una señal PWM.
-
-### Componentes electrónicos
-
-| Componente | Función |
-| --- | --- |
-| Sensor DSM501A | Detección óptica de partículas suspendidas en el aire. |
-| Arduino UNO | Procesamiento de datos y control del sistema. |
-| Módulo MOSFET PWM SW-M221 | Control de la alimentación del motor mediante PWM. |
-| Motorreductor DC 12 V / 30 RPM | Accionamiento del sistema de engranajes. |
-| Fuente de alimentación 12 V DC | Alimentación del motor. |
-| Adaptador jack DC | Conexión de la fuente de alimentación. |
-
-## Principio de funcionamiento
-
-El sensor DSM501A detecta la presencia de partículas suspendidas en el aire y entrega una señal digital cuya duración de pulsos LOW es registrada por Arduino.
-
-A partir de esta información se calcula un índice experimental de partículas, que permite establecer distintos estados de funcionamiento.
-
-Arduino asigna a cada estado un valor PWM, regulando mediante el módulo MOSFET la velocidad del motorreductor y, consecuentemente, el movimiento de las morfologías.
-
-### Secuencia de funcionamiento
-
-| Etapa | Descripción |
-| --- | --- |
-| 01. Fenómeno | Material particulado suspendido en el aire. |
-| 02. Variable | Variación en la presencia de partículas. |
-| 03. Sensor | Sensor óptico DSM501A. |
-| 04. Dato | Señal digital: duración de los pulsos LOW. |
-| 05. Procesamiento | Arduino UNO: cálculo del índice y asignación de estados. |
-| 06. Actuación | Motorreductor y sistema de engranajes. |
-| 07. Respuesta | Movimiento de las morfologías. |
-
-```mermaid
-flowchart TD
-    A[Material particulado en el aire] --> B[Sensor DSM501A]
-    B --> C[Lectura de pulsos LOW]
-    C --> D[Procesamiento Arduino UNO]
-    D --> E[Regulacion PWM]
-    E --> F[Motorreductor]
-    F --> G[Sistema de engranajes]
-    G --> H[Movimiento de las morfologias]
-```
-
-## Circuito esquemático
-
-El circuito integra el sensor DSM501A, Arduino UNO, el módulo MOSFET y el motorreductor.
-
-El sensor se conecta a Arduino para registrar las lecturas ambientales. Arduino procesa la información y genera una señal PWM mediante el pin D3, que es recibida por el módulo MOSFET para controlar el motorreductor.
-
-El motor cuenta con una fuente de alimentación externa de 12 V DC.
-
-### Conexiones principales
-
-| Elemento | Conexión |
-| --- | --- |
-| Sensor DSM501A | Alimentación de 5 V, GND y señal digital D8. |
-| Arduino UNO | Procesamiento de señal y salida PWM D3. |
-| Módulo MOSFET | Señal PWM, GND y alimentación externa. |
-| Motorreductor | Salida del módulo MOSFET. |
-| Fuente de alimentación | 12 V DC. |
-
----
-
-# 04. Programación y comportamiento cinético
-
-## Procesamiento de datos
-
-El programa registra la duración de los pulsos LOW provenientes del sensor DSM501A durante intervalos de 10 segundos.
-
-Una vez transcurrido este periodo, se calcula la proporción de tiempo en estado LOW y se obtiene un índice experimental de partículas.
-
-Según el resultado, Arduino establece uno de tres estados de funcionamiento y asigna un valor PWM para controlar la velocidad del motor.
-
-## Estados del dispositivo
-
-Se establece una relación inversa entre el índice experimental de partículas y la intensidad del movimiento cinético.
-
-Una menor presencia de partículas se asocia a un movimiento rápido y vital, mientras que un aumento en el índice genera un movimiento progresivamente más lento y debilitado.
-
-| Presencia de partículas | Índice experimental | PWM | Comportamiento |
-| --- | --- | --- | --- |
-| 🟢 Baja | 0–999 | 255 | Movimiento rápido y vital. |
-| 🟡 Media | 1.000–1.999 | 100 | Movimiento moderado. |
-| 🔴 Alta | 2.000–12.500 | 30 | Movimiento lento y debilitado. |
-
-Los valores establecidos corresponden a umbrales experimentales de funcionamiento del prototipo y se encuentran en proceso de calibración. No corresponden a mediciones calibradas de concentración de material particulado ni a categorías oficiales de calidad del aire.
-
-## Diagrama de flujo de programación
-
-```mermaid
-flowchart TD
-    A[Inicio] --> B[Configurar pines y comunicacion serial]
-    B --> C[Motor detenido PWM 0]
-    C --> D[Leer senal LOW del sensor DSM501A]
-    D --> E[Acumular duracion LOW]
-    E --> F{Han transcurrido 10 segundos?}
-    F -->|No| D
-    F -->|Si| G[Calcular ratio LOW e indice experimental]
-    G --> H[Mostrar lectura en monitor serial]
-    H --> I{Indice menor que 1000?}
-    I -->|Si| J[Presencia baja - PWM 255]
-    I -->|No| K{Indice menor que 2000?}
-    K -->|Si| L[Presencia media - PWM 100]
-    K -->|No| M[Presencia alta - PWM 30]
-    J --> N{Primer arranque?}
-    L --> N
-    M --> N
-    N -->|Si| O[Impulso PWM 50 durante 0.3 segundos]
-    N -->|No| P[Aplicar PWM objetivo]
-    O --> P
-    P --> Q[Reiniciar acumulador y ventana de medicion]
-    Q --> D
-```
-
-## Lenguaje cinético
-
-La velocidad de movimiento constituye el principal recurso expresivo del dispositivo.
-
-Se explora la percepción de vitalidad mediante distintas intensidades de movimiento, estableciendo una relación entre las variaciones ambientales y el comportamiento físico de las morfologías.
-
-La disminución de la velocidad busca representar un estado de debilitamiento, mientras que un movimiento más rápido se vincula con una mayor percepción de vitalidad.
-
-| Estado | Intención expresiva |
-| --- | --- |
-| Movimiento rápido | Vitalidad. |
-| Movimiento moderado | Estado intermedio. |
-| Movimiento lento | Debilitamiento. |
-
----
-
-# 05. Interacción con el usuario
-
-La interacción se desarrolla mediante la incorporación y combinación de módulos morfológicos sobre la plataforma cinética.
-
-El usuario puede intervenir en la configuración formal del dispositivo, mientras que las condiciones ambientales determinan su comportamiento cinético.
-
-Esta relación permite generar distintas composiciones a partir de una misma plataforma, favoreciendo la exploración formal y la creación colectiva.
-
-## Secuencia de interacción
-
-1. Seleccionar los elementos morfológicos.
-2. Incorporar las piezas mediante las pinzas flexibles.
-3. Combinar los elementos para crear una composición personalizada.
-4. Observar su comportamiento cinético.
-5. Explorar nuevas configuraciones mediante el intercambio de piezas.
-
-```mermaid
-flowchart LR
-    A[Seleccionar] --> B[Insertar]
-    B --> C[Combinar]
-    C --> D[Observar]
-    D --> A
-```
-
-## Modularidad y personalización
-
-La modularidad permite que una misma plataforma mecánica admita diferentes configuraciones morfológicas.
-
-La incorporación de piezas intercambiables abre la posibilidad de explorar distintas formas, tamaños, materialidades y composiciones, ampliando las alternativas expresivas del dispositivo.
-
-El sistema de sujeción busca facilitar estas transformaciones sin requerir modificaciones en el mecanismo principal.
-
----
-
-# 06. Resultados y evaluación del prototipo
-
-## Resultados obtenidos
-
-Se obtuvo un sistema de engranajes funcional, capaz de operar a distintas velocidades de giro mediante el control PWM del motorreductor.
-
-El prototipo permite explorar la traducción de las lecturas ambientales en comportamientos cinéticos diferenciados.
-
-Actualmente, el sistema se encuentra en proceso de calibración y ajuste de sus componentes mecánicos.
-
-## Problemas encontrados
-
-### Dificultad de arranque a baja velocidad
-
-El motor presenta dificultades para iniciar el movimiento del sistema de engranajes cuando se utilizan valores PWM bajos.
-
-Como parte de la estrategia de programación, se incorpora un impulso inicial de PWM 50 durante 0,3 segundos antes de aplicar el valor correspondiente al estado detectado.
-
-### Inestabilidad del sistema de engranajes
-
-Se identifican problemas de estabilidad en el mecanismo, por lo que se requiere revisar el diseño de la estructura de soporte y la carcasa.
-
-### Sistema de sujeción
-
-Las pinzas flexibles requieren ajustes para optimizar la incorporación y sujeción de los módulos morfológicos intercambiables.
-
-## Evaluación y aspectos por mejorar
-
-| Problema encontrado | Acción pendiente |
-| --- | --- |
-| Dificultad de arranque a baja velocidad. | Calibrar valores PWM e impulso de arranque. |
-| Inestabilidad de engranajes. | Rediseñar carcasa y estructura de soporte. |
-| Ajustes en las pinzas flexibles. | Optimizar el sistema de sujeción. |
-| Desarrollo de composiciones morfológicas. | Crear módulos intercambiables para demostración. |
-
-## Próximas etapas
-
-- [ ] Calibrar las velocidades de funcionamiento.
-- [ ] Ajustar los umbrales del índice experimental de partículas.
-- [ ] Evaluar el impulso de arranque del motor.
-- [ ] Rediseñar la carcasa.
-- [ ] Optimizar la estructura de soporte de engranajes.
-- [ ] Ajustar el diseño de las pinzas flexibles.
-- [ ] Crear módulos morfológicos para demostración.
-
----
-
 ## Prototipo 02 — Primera plataforma cinética
 
 ### Objetivo del prototipado
@@ -589,7 +365,9 @@ Esta configuración permitió desarrollar una primera versión integrada de la p
 **Registro de funcionamiento**
 
 
-https://github.com/user-attachments/assets/8411e6d5-a68f-4279-90c9-47231609b93f
+
+https://github.com/user-attachments/assets/dbb8ce44-fac3-4282-aad9-d8100e85785d
+
 
 ### Integración electrónica y programación
 
@@ -641,6 +419,202 @@ A partir de estas observaciones, se establecieron las siguientes decisiones de d
 - Evaluar los parámetros de accionamiento del motorreductor para facilitar el arranque del conjunto mecánico.
 
 Estas decisiones dieron paso a una nueva etapa de prototipado, centrada en optimizar la estabilidad y las uniones de la plataforma, conservando su mecanismo principal de transmisión.
+
+
+## Prototipo 03 — Optimización de la plataforma modular
+
+### Objetivo del prototipado
+
+Optimizar la estabilidad mecánica y los sistemas de sujeción de la plataforma cinética, a partir de las dificultades identificadas durante las pruebas del prototipo anterior.
+
+Esta etapa busca mejorar el funcionamiento del mecanismo al incorporar elementos morfológicos, manteniendo la estructura general y el sistema de transmisión mediante engranajes.
+
+### Rediseño del sistema mecánico
+
+Se realizaron modificaciones en los componentes de soporte y unión de la plataforma, conservando su estructura circular y el sistema de engranajes accionado por un motorreductor DC de 12 V y 30 RPM.
+
+Las principales modificaciones se concentraron en los ejes de rotación, la incorporación de bujes y el sistema de encaje de los elementos intercambiables.
+
+**01. Ajuste de los ejes de soporte**
+
+Se modificaron las dimensiones de los ejes verticales que sostienen los engranajes, aumentando su longitud y ajustando su diámetro para mejorar la estabilidad del conjunto.
+
+**02. Incorporación de bujes**
+
+Se diseñaron y fabricaron bujes mediante impresión 3D, con el propósito de aumentar la superficie de contacto entre los ejes y los engranajes.
+
+Esta modificación busca reducir la inclinación y el balanceo observados al incorporar elementos sobre los puntos de rotación.
+
+El uso de piezas complementarias permitió conservar los engranajes previamente fabricados, evitando la necesidad de imprimir nuevamente el conjunto completo.
+
+<img width="848" height="511" alt="image" src="https://github.com/user-attachments/assets/8a283cc7-caba-4894-a3e9-f9c1c147b4e3" />
+
+
+### Rediseño del sistema de sujeción
+
+Se realizaron ajustes en el sistema de encaje hexagonal utilizado para incorporar los elementos morfológicos intercambiables.
+
+En el prototipo anterior, la superficie de agarre del encaje resultaba insuficiente para sostener de manera estable algunos elementos, especialmente al incorporar mayor peso.
+
+Para mejorar esta unión, se diseñó una pieza complementaria impresa en 3D que amplía la zona de encaje hexagonal sin modificar el principio de sujeción original.
+
+Esta pieza fue fijada sobre los engranajes existentes mediante adhesivo de cianoacrilato, permitiendo reutilizar los componentes ya fabricados.
+
+Paralelamente, se aumentó la superficie de apoyo de la base hexagonal de los ganchos para mejorar su estabilidad.
+
+Se mantuvo el sistema de pinzas flexibles de distintos tamaños, que permite incorporar, retirar e intercambiar elementos morfológicos sobre la plataforma.
+
+<img width="485" height="593" alt="SISTEMA" src="https://github.com/user-attachments/assets/900da0da-e2b6-4514-8350-38be61154023" />
+
+
+### Integración de la plataforma
+
+La plataforma mantiene una estructura compuesta por una base inferior, una estructura de soporte de ejes, un sistema de engranajes y una cubierta superior.
+
+Sobre los engranajes se incorporan los elementos de sujeción, permitiendo configurar distintas composiciones morfológicas a partir de una misma estructura mecánica.
+
+**Componentes estructurales**
+
+| Componente | Función |
+| --- | --- |
+| Base inferior | Soporte principal del dispositivo. |
+| Estructura de soporte | Posicionamiento de los ejes de rotación. |
+| Sistema de engranajes | Transmisión y distribución del movimiento. |
+| Bujes | Aumento de la superficie de contacto entre ejes y engranajes. |
+| Cubierta superior | Integración y protección del mecanismo. |
+| Piezas de encaje hexagonal | Ampliación de la superficie de unión para los ganchos. |
+| Pinzas y ganchos | Sujeción de elementos morfológicos intercambiables. |
+| Módulos morfológicos | Elementos que conforman las composiciones físicas. |
+
+**Registro del despiece del prototipo 03**
+
+(AQUÍ INSERTAR FOTOGRAFÍA DEL DESPIECE)
+
+### Desarrollo de las morfologías
+
+A partir de la plataforma mecánica, se desarrolló una serie de elementos morfológicos orientados a construir un pequeño ecosistema cinético.
+
+La intención fue explorar una composición que remitiera a un entorno natural en miniatura, integrando formas orgánicas, alturas diversas, texturas blandas y elementos de apariencia vegetal o floral.
+
+Como referencia visual, se consideraron imágenes de flores, estructuras botánicas y representaciones estilizadas de la naturaleza, buscando construir un lenguaje formal que evocara un paisaje vivo, artificial y sensible al movimiento.
+
+Para la construcción de estas morfologías se utilizaron materiales cotidianos y de bajo costo, como flores sintéticas, esferas de plumavit, algodón, limpiapipas y otros elementos prefabricados.
+
+Las piezas fueron intervenidas mediante cortes, ensamblajes y modificaciones manuales, además de aplicaciones de color con marcadores y pintura en aerosol.
+
+A partir de estos materiales se desarrollaron composiciones abstractas de inspiración orgánica, explorando distintas combinaciones de volumen, textura, color y proporción.
+
+La incorporación de estas morfologías sobre la plataforma permitió explorar cómo sus características físicas y su distribución influyen en el movimiento y en la percepción visual del conjunto.
+
+**Registro de exploración morfológica**
+
+(AQUÍ INSERTAR FOTOGRAFÍAS DE LAS MORFOLOGÍAS)
+
+### Concepto formal — Mini ecosistema cinético
+
+La composición se plantea como un pequeño ecosistema artificial, en el que distintas morfologías de inspiración orgánica conviven sobre una misma plataforma mecánica.
+
+La propuesta retoma características visuales del mundo natural, como la diversidad de formas, alturas, texturas y relaciones entre elementos, reinterpretándolas mediante materiales sintéticos y formas intervenidas.
+
+Se busca construir un paisaje en miniatura que evoque un entorno vivo, donde el movimiento de las piezas contribuya a generar una percepción de actividad y transformación.
+
+Este concepto permite relacionar el funcionamiento cinético del dispositivo con una composición visual que remite a fenómenos y organismos presentes en la naturaleza.
+
+### Sistema electrónico y alimentación
+
+Se mantuvo el sistema de sensado y control utilizado en los prototipos anteriores, integrado por el sensor DSM501A, Arduino Uno, un módulo MOSFET y el motorreductor de 12 V.
+
+La principal modificación electrónica de esta etapa correspondió al sistema de alimentación, con el propósito de permitir el funcionamiento del dispositivo sin depender de la conexión USB al computador.
+
+Para ello, se incorporó un módulo reductor de voltaje LM2596, que recibe alimentación de 12 V desde la fuente externa y entrega una salida regulada de 5 V para el Arduino y el sensor.
+
+De esta manera, se plantea una configuración alimentada desde una fuente externa común, manteniendo los voltajes requeridos por los distintos componentes.
+
+**Componentes electrónicos**
+
+| Componente | Función |
+| --- | --- |
+| Sensor DSM501A | Detección óptica de partículas suspendidas en el aire. |
+| Arduino Uno | Procesamiento de lecturas y control del sistema. |
+| Módulo MOSFET PWM SW-M221 | Control del motor mediante señales PWM. |
+| Motorreductor DC 12 V / 30 RPM | Accionamiento del sistema de engranajes. |
+| Fuente de alimentación 12 V DC | Alimentación externa del dispositivo. |
+| Adaptador jack DC | Conexión de la fuente de alimentación. |
+| Módulo LM2596 | Reducción del voltaje de 12 V a 5 V. |
+
+### Circuito electrónico final
+
+Se incorporó un módulo LM2596 para reducir la tensión de la fuente principal de 12 V a una salida de 5 V destinada a la alimentación del sistema de control.
+
+El motorreductor mantiene una alimentación de 12 V, regulada mediante el módulo MOSFET a partir de la señal PWM generada por Arduino.
+
+Los componentes electrónicos comparten una referencia común de GND, permitiendo integrar el sensado ambiental, el procesamiento y el accionamiento del motor.
+
+Esta modificación permite prescindir de la conexión USB al computador durante el funcionamiento del dispositivo, manteniendo la alimentación mediante una fuente externa conectada a la red eléctrica.
+
+**Esquema del circuito electrónico final**
+
+(AQUÍ INSERTAR IMAGEN DEL CIRCUITO FINAL CON LM2596)
+
+### Principio de funcionamiento
+
+El dispositivo establece una relación entre las variaciones de material particulado suspendido en el aire y el movimiento de las composiciones morfológicas.
+
+El sensor DSM501A registra las variaciones ambientales mediante una señal digital, cuya duración de pulsos LOW es procesada por Arduino.
+
+A partir de esta información se calcula un índice experimental de partículas, utilizado para determinar un estado de funcionamiento y asignar una velocidad al motorreductor mediante señales PWM.
+
+El movimiento generado por el motor se transmite a través del sistema de engranajes, accionando los elementos morfológicos incorporados sobre la plataforma.
+
+El sistema conserva el principio de funcionamiento de las etapas anteriores, incorporando mejoras mecánicas y una nueva configuración de alimentación.
+
+**Secuencia de funcionamiento**
+
+| Etapa | Descripción |
+| --- | --- |
+| 01. Fenómeno | Material particulado suspendido en el aire. |
+| 02. Variable | Variación en la presencia de partículas. |
+| 03. Sensor | Sensor óptico DSM501A. |
+| 04. Dato | Señal digital: duración de los pulsos LOW. |
+| 05. Procesamiento | Arduino Uno: cálculo del índice y asignación de estados. |
+| 06. Actuación | Motorreductor y sistema de engranajes. |
+| 07. Respuesta | Movimiento de las morfologías. |
+
+**Diagrama de funcionamiento del sistema**
+
+```mermaid
+flowchart TD
+    A[Material particulado en el aire] --> B[Sensor DSM501A]
+    B --> C[Lectura de pulsos LOW]
+    C --> D[Procesamiento Arduino UNO]
+    D --> E[Regulacion PWM]
+    E --> F[Motorreductor]
+    F --> G[Sistema de engranajes]
+    G --> H[Movimiento de las morfologias]
+```
+
+### Registro del prototipo final
+
+El prototipo final integra una plataforma mecánica de engranajes y un conjunto de elementos morfológicos intercambiables, configurados como un pequeño ecosistema artificial en movimiento.
+
+**Fotografía del prototipo final**
+
+(AQUÍ INSERTAR FOTOGRAFÍA FINAL)
+
+**Video — Funcionamiento del prototipo 03**
+
+(AQUÍ INSERTAR VIDEO DEL FUNCIONAMIENTO FINAL)
+
+### Resultados de la etapa
+
+El desarrollo del tercer prototipo permitió incorporar ajustes en la estabilidad mecánica, la configuración de las uniones y la alimentación electrónica del sistema.
+
+El rediseño de los ejes, la incorporación de bujes y la ampliación de los encajes hexagonales constituyen mejoras orientadas a reducir el balanceo de los engranajes y facilitar la incorporación de elementos intercambiables.
+
+La exploración formal y material permitió desarrollar un conjunto de morfologías que, al combinarse, conforman un pequeño ecosistema artificial de inspiración orgánica.
+
+De esta manera, el prototipo integra sensado ambiental, procesamiento electrónico, transmisión mecánica y configuración morfológica en una plataforma cinética modular, permitiendo explorar distintas composiciones y comportamientos a partir de una misma estructura.
+
 
 
 
