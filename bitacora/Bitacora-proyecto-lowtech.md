@@ -59,6 +59,31 @@ Este principio se incorpora en Morfologías Reactivas mediante la variación de 
 ![pneumOS - interacción y comportamiento](../imagenes/S01/pneumos-04.png)
 
 [Ver proyecto — pneumOS](https://www.he-r.it/project/pneumos/)
+
+
+
+## Referente 02 — When Air Takes Shape
+
+**When Air Takes Shape — ATTA Society**
+
+*When Air Takes Shape* es una instalación interactiva de arte cinético que transforma datos de calidad del aire en tiempo real en movimientos físicos perceptibles.
+
+La estructura modifica su forma mediante movimientos de expansión y contracción, generando una representación abstracta de los efectos de la contaminación atmosférica. La experiencia busca establecer una relación entre la respiración humana y el comportamiento de la instalación, permitiendo al público experimentar físicamente las variaciones del aire.
+
+Además, incorpora una aplicación interactiva que permite a los visitantes controlar la instalación y acceder a información relacionada con la calidad del aire.
+
+### Relevancia para el proyecto
+
+Se rescata la utilización de datos atmosféricos como estímulos capaces de modificar el comportamiento de una estructura cinética, transformando información ambiental invisible en una experiencia física y perceptible.
+
+El proyecto demuestra cómo el movimiento puede funcionar como un lenguaje expresivo para comunicar condiciones ambientales, incorporando una dimensión sensorial e interactiva que va más allá de la representación numérica.
+
+**Registro visual del referente**
+
+<img width="950" height="833" alt="image" src="https://github.com/user-attachments/assets/6d126144-a233-42c7-8a30-125c3e91f95c" />
+
+[Ver proyecto — When Air Takes Shape / ATTA Society](https://www.attasociety.org/air)
+
 ## Variable
 
 **Material particulado suspendido en el aire**
@@ -621,6 +646,9 @@ La integración final del prototipo considera la disposición conjunta de los co
 El prototipo final integra una plataforma mecánica de engranajes y un conjunto de elementos morfológicos intercambiables, configurados como un pequeño ecosistema artificial en movimiento.
 
 **Fotografía del prototipo final**
+
+<img width="1302" height="1208" alt="image" src="https://github.com/user-attachments/assets/0b9c6ce3-1189-4058-8aa8-d0a620441f23" />
+
 
 <img width="1200" height="1600" alt="image" src="https://github.com/user-attachments/assets/6684bc3a-8256-4994-b882-2d78b8c58ae5" />
 
