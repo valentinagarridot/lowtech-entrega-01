@@ -312,7 +312,8 @@ Esta lógica de programación se mantuvo durante el desarrollo del segundo proto
 
 **Diagrama de flujo del sistema**
 
-<img width="454" height="874" alt="Captura de pantalla 2026-11-30 015911" src="https://github.com/user-attachments/assets/8bc4e7b6-beda-489d-9d92-5a8496693cd9" />
+<img width="375" height="741" alt="image" src="https://github.com/user-attachments/assets/bf106fb2-06ab-4286-aa0d-33fd742da8c1" />
+
 
 
 ### Pruebas y observaciones
@@ -488,7 +489,7 @@ Sobre los engranajes se incorporan los elementos de sujeción, permitiendo confi
 
 **Registro del despiece del prototipo 03**
 
-(AQUÍ INSERTAR FOTOGRAFÍA DEL DESPIECE)
+<img width="390" height="776" alt="Captura de pantalla 2026-11-26 085410" src="https://github.com/user-attachments/assets/aa3985f1-b412-4939-a3b7-e0f2c852271c" />
 
 ### Desarrollo de las morfologías
 
@@ -508,7 +509,7 @@ La incorporación de estas morfologías sobre la plataforma permitió explorar c
 
 **Registro de exploración morfológica**
 
-(AQUÍ INSERTAR FOTOGRAFÍAS DE LAS MORFOLOGÍAS)
+<img width="621" height="598" alt="image" src="https://github.com/user-attachments/assets/7db3646e-7ded-472f-97cf-9afdcaef36b5" />
 
 ### Concepto formal — Mini ecosistema cinético
 
@@ -554,7 +555,7 @@ Esta modificación permite prescindir de la conexión USB al computador durante 
 
 **Esquema del circuito electrónico final**
 
-(AQUÍ INSERTAR IMAGEN DEL CIRCUITO FINAL CON LM2596)
+<img width="1448" height="1086" alt="image" src="https://github.com/user-attachments/assets/51d9ef7a-6578-4cd9-bf2e-e0298e65ea2d" />
 
 ### Principio de funcionamiento
 
@@ -599,11 +600,13 @@ El prototipo final integra una plataforma mecánica de engranajes y un conjunto 
 
 **Fotografía del prototipo final**
 
-(AQUÍ INSERTAR FOTOGRAFÍA FINAL)
+<img width="1200" height="1600" alt="image" src="https://github.com/user-attachments/assets/6684bc3a-8256-4994-b882-2d78b8c58ae5" />
 
 **Video — Funcionamiento del prototipo 03**
 
-(AQUÍ INSERTAR VIDEO DEL FUNCIONAMIENTO FINAL)
+
+https://github.com/user-attachments/assets/6f3b4661-bf3d-4741-9318-85e1b6fd31fc
+
 
 ### Resultados de la etapa
 
