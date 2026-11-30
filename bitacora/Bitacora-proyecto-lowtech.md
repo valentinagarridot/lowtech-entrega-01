@@ -155,7 +155,10 @@ El sistema fue programado en Arduino IDE mediante lenguaje C/C++, procesando las
 
 **Registro del primer prototipo**
 
-![Primer prototipo funcional](../imagenes/prototipo-01.jpg)
+
+https://github.com/user-attachments/assets/03cc99f5-0360-4580-ae13-e465e5d1ae8d
+
+
 
 ### Principio de funcionamiento
 
@@ -181,7 +184,121 @@ El motorreductor utiliza una fuente externa de 12 V DC, mientras que el Arduino 
 
 **Circuito esquemático del primer prototipo**
 
-![Circuito electrónico inicial](../imagenes/circuito-prototipo-01.png)
+<img width="998" height="486" alt="Captura de pantalla 2026-11-30 013802" src="https://github.com/user-attachments/assets/e2d08ab7-f1d0-428c-a2f9-c5654543175b" />
+### Programación inicial
+
+El sistema fue programado en Arduino IDE mediante lenguaje C/C++. El código registra las señales del sensor DSM501A en intervalos de 10 segundos, calcula un índice experimental de partículas y asigna tres estados de funcionamiento al motorreductor mediante señales PWM.
+
+Se incorporó además un impulso de arranque de PWM 50 durante 300 milisegundos, aplicado una sola vez antes de establecer la velocidad correspondiente a la primera lectura.
+
+El siguiente código corresponde a la configuración utilizada en el primer prototipo, que se mantuvo durante las pruebas iniciales de la plataforma de engranajes del segundo prototipo.
+```cpp
+const int sensorPolvo = 8;
+const int motor = 3;
+
+// 
+const int sensorPolvo = 8;
+const int motor = 3;
+
+// Medicion cada 10 segundos
+const unsigned long tiempoMuestra = 10000;
+
+unsigned long inicio;
+unsigned long tiempoLow = 0;
+
+// Velocidades del motor
+const int velocidadTranquilo = 30;
+const int velocidadAlerta = 100;
+const int velocidadAgitado = 255;
+
+// Impulso de arranque
+const int velocidadImpulso = 50;
+const unsigned long duracionImpulso = 300;
+
+bool motorArrancado = false;
+
+void setup() {
+  Serial.begin(9600);
+
+  pinMode(sensorPolvo, INPUT);
+  pinMode(motor, OUTPUT);
+
+  // Motor detenido al inicio
+  analogWrite(motor, 0);
+
+  inicio = millis();
+
+  Serial.println("ORGANISMO LOW TECH");
+  Serial.println("Esperando primera medicion...");
+}
+
+void loop() {
+
+  // 1. LEER SENSOR
+  unsigned long duracion =
+    pulseIn(sensorPolvo, LOW, 100000);
+
+  if (duracion > 0) {
+    tiempoLow += duracion;
+  }
+
+  // 2. CALCULAR PARTICULAS
+  unsigned long ahora = millis();
+
+  if (ahora - inicio >= tiempoMuestra) {
+
+    unsigned long tiempoTranscurrido = ahora - inicio;
+
+    float ratio =
+      tiempoLow / (tiempoTranscurrido * 10.0);
+
+    float particulas = 625.0 * ratio;
+
+    if (particulas > 12500) {
+      particulas = 12500;
+    }
+
+    Serial.println("------------------");
+    Serial.print("Particulas: ");
+    Serial.println(particulas, 0);
+
+    // 3. DETERMINAR ESTADO
+    int velocidadObjetivo;
+
+    if (particulas < 1000) {
+      velocidadObjetivo = velocidadTranquilo;
+      Serial.println("TRANQUILO - PWM 30");
+    }
+    else if (particulas < 2000) {
+      velocidadObjetivo = velocidadAlerta;
+      Serial.println("ALERTA - PWM 100");
+    }
+    else {
+      velocidadObjetivo = velocidadAgitado;
+      Serial.println("AGITADO - PWM 255");
+    }
+
+    // 4. IMPULSO EN EL PRIMER ARRANQUE
+    if (!motorArrancado) {
+
+      Serial.println("IMPULSO DE ARRANQUE");
+
+      analogWrite(motor, velocidadImpulso);
+      delay(duracionImpulso);
+
+      motorArrancado = true;
+    }
+
+    // 5. APLICAR VELOCIDAD
+    analogWrite(motor, velocidadObjetivo);
+
+    // 6. REINICIAR MEDICION
+    tiempoLow = 0;
+    inicio = millis();
+  }
+}
+
+```
 
 ### Pruebas y observaciones
 
@@ -449,6 +566,81 @@ Las pinzas flexibles requieren ajustes para optimizar la incorporación y sujeci
 - [ ] Crear módulos morfológicos para demostración.
 
 ---
+
+## Prototipo 02 — Primera plataforma cinética
+
+### Objetivo del prototipado
+
+Desarrollar una plataforma mecánica capaz de distribuir el movimiento de un único motorreductor hacia múltiples puntos de rotación mediante un sistema de engranajes.
+
+Esta etapa busca ampliar las posibilidades de movimiento del dispositivo, integrando un mecanismo de transmisión en una estructura común que permita incorporar diferentes elementos morfológicos.
+
+### Desarrollo del sistema mecánico
+
+Se diseñó y fabricó mediante impresión 3D una primera plataforma circular, compuesta por una base inferior, una estructura de soporte de ejes y un sistema de engranajes.
+
+La estructura de soporte incorpora ejes verticales distribuidos en posiciones específicas, sobre los cuales se instalan los engranajes. Estos se conectan entre sí mediante el contacto de sus dientes, permitiendo transmitir el movimiento generado por el motorreductor central hacia los demás componentes.
+
+Esta configuración permitió desarrollar una primera versión integrada de la plataforma, con múltiples puntos de rotación sobre los cuales incorporar elementos morfológicos intercambiables.
+
+**Registro de componentes y montaje**
+
+<img width="998" height="1575" alt="6d19ee41-3c09-44c7-a351-43fea0fec16f" src="https://github.com/user-attachments/assets/7633e2a5-5f0e-4ee8-9561-67a4da825503" />
+**Registro de funcionamiento**
+
+
+https://github.com/user-attachments/assets/8411e6d5-a68f-4279-90c9-47231609b93f
+
+### Integración electrónica y programación
+
+Se mantuvo el sistema electrónico y la programación desarrollados en el primer prototipo, utilizando el sensor DSM501A, Arduino Uno, un módulo MOSFET y un motorreductor DC de 12 V y 30 RPM.
+
+El código continuó utilizando intervalos de medición de 10 segundos y tres estados de funcionamiento, asociados a los valores PWM 30, 100 y 255.
+
+La principal modificación correspondió al sistema de actuación mecánica: en lugar de accionar directamente un único elemento físico, el motorreductor transmitía su movimiento a un conjunto de engranajes.
+
+De esta manera, se buscó comprobar la capacidad del motor para accionar múltiples elementos a partir de una misma señal de control.
+
+### Pruebas y observaciones
+
+Se realizaron pruebas de funcionamiento del sistema mecánico, evaluando la rotación de los engranajes y su comportamiento al incorporar elementos morfológicos.
+
+Durante estas pruebas se identificaron dificultades relacionadas con la estabilidad del mecanismo y el arranque del motorreductor.
+
+**01. Inestabilidad de los engranajes**
+
+Al incorporar elementos morfológicos sobre los engranajes, se observó una inclinación y balanceo de las piezas respecto a sus ejes de rotación.
+
+Esta dificultad se relacionó con la holgura existente entre los ejes y los orificios de los engranajes, además de la reducida longitud de contacto entre ambos componentes.
+
+La incorporación de peso sobre los engranajes hizo más evidente esta inestabilidad, afectando la posición de las piezas y su capacidad para sostener elementos adicionales.
+
+**02. Dificultad de arranque del motor**
+
+Durante las pruebas se observó que el motorreductor presentaba dificultades para iniciar el movimiento del conjunto, especialmente al utilizar valores PWM bajos.
+
+Se considera que esta dificultad podría estar relacionada con el aumento de la carga mecánica respecto al primer prototipo, debido a la incorporación de múltiples engranajes, el rozamiento entre componentes y la resistencia asociada al movimiento del sistema.
+
+**03. Sistema de sujeción**
+
+Se identificaron dificultades en el sistema de encaje hexagonal utilizado para incorporar los elementos morfológicos.
+
+La superficie de agarre de las uniones resultó insuficiente para mantener estables algunas piezas al incorporar peso, evidenciando la necesidad de mejorar sus dimensiones.
+
+### Resultados y decisiones de diseño
+
+El segundo prototipo permitió desarrollar una primera plataforma cinética integrada, basada en la transmisión del movimiento mediante un sistema de engranajes.
+
+Las pruebas evidenciaron que, además de lograr la rotación de las piezas, era necesario considerar la estabilidad de los ejes, el peso de los elementos incorporados y la resistencia mecánica del conjunto.
+
+A partir de estas observaciones, se establecieron las siguientes decisiones de diseño:
+
+- Aumentar la longitud y el diámetro de los ejes de soporte para mejorar su estabilidad.
+- Incorporar bujes impresos en 3D para aumentar la superficie de contacto entre los ejes y los engranajes.
+- Ampliar la superficie de encaje hexagonal del sistema de sujeción para mejorar la estabilidad de los elementos incorporados.
+- Evaluar los parámetros de accionamiento del motorreductor para facilitar el arranque del conjunto mecánico.
+
+Estas decisiones dieron paso a una nueva etapa de prototipado, centrada en optimizar la estabilidad y las uniones de la plataforma, conservando su mecanismo principal de transmisión.
 
 
 
